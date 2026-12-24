@@ -1,18 +1,30 @@
 const WHATSAPP_URL =
   "https://wa.me/5521980163780?text=Ol%C3%A1%2C%20Karina!%20Gostaria%20de%20agendar%20uma%20sess%C3%A3o%20de%20psicoterapia.";
 
-function Sparkle({ className }: { className: string }) {
+function Brain({ className }: { className: string }) {
   return (
     <svg
       className={className}
       viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.45"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
     >
       <path
         fill="currentColor"
-        d="M12 0c.8 7.2 4.8 11.2 12 12-7.2.8-11.2 4.8-12 12-.8-7.2-4.8-11.2-12-12C7.2 11.2 11.2 7.2 12 0Z"
+        fillOpacity="0.08"
+        d="M12 5.2a3 3 0 0 0-5.7-1.3A4 4 0 0 0 3.75 9.6a4 4 0 0 0 .56 6.58A4 4 0 0 0 12 18.2Z"
       />
+      <path
+        fill="currentColor"
+        fillOpacity="0.08"
+        d="M12 5.2a3 3 0 0 1 5.7-1.3 4 4 0 0 1 2.55 5.7 4 4 0 0 1-.56 6.58A4 4 0 0 1 12 18.2Z"
+      />
+      <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" />
     </svg>
   );
 }
@@ -72,11 +84,10 @@ export default function ComingSoon() {
         <span className="soon-blob soon-blob--blush" />
         <span className="soon-blob soon-blob--peach" />
         <span className="soon-blob soon-blob--mist" />
-        <Sparkle className="soon-spark soon-spark--1" />
-        <Sparkle className="soon-spark soon-spark--2" />
-        <Sparkle className="soon-spark soon-spark--3" />
-        <Sparkle className="soon-spark soon-spark--4" />
-        <Sparkle className="soon-spark soon-spark--5" />
+        <Brain className="soon-float soon-float--1" />
+        <Brain className="soon-float soon-float--2" />
+        <Brain className="soon-float soon-float--3" />
+        <Brain className="soon-float soon-float--4" />
         <span className="soon-grain" />
       </div>
 
