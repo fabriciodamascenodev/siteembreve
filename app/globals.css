@@ -1,0 +1,683 @@
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: #fbf8ff;
+}
+
+body {
+  font-family: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  color: #2b2140;
+  background: #fbf8ff;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+}
+
+::selection {
+  background: #8a6fd0;
+  color: #fff;
+}
+
+/* ==========================================================================
+   Em breve — one-screen page
+   ========================================================================== */
+
+.soon {
+  --ink: #2b2140;
+  --ink-soft: #5b5074;
+  --muted: #786d92;
+  --lavender: #8767d2;
+  --violet: #6848ba;
+  --blush: #d77ca6;
+  --card-line: rgba(255, 255, 255, 0.92);
+  --inner-line: rgba(128, 96, 194, 0.14);
+  --font-display: "Playfair Display Variable", "Playfair Display", Georgia,
+    "Times New Roman", serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: clamp(1rem, 4.2vmin, 2.75rem)
+    clamp(0.75rem, 4vw, 2.75rem);
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(
+      85% 70% at 10% 8%,
+      rgba(222, 204, 255, 0.6) 0%,
+      rgba(222, 204, 255, 0) 64%
+    ),
+    radial-gradient(
+      70% 65% at 94% 6%,
+      rgba(255, 206, 226, 0.64) 0%,
+      rgba(255, 206, 226, 0) 64%
+    ),
+    radial-gradient(
+      75% 68% at 90% 98%,
+      rgba(221, 202, 255, 0.56) 0%,
+      rgba(221, 202, 255, 0) 66%
+    ),
+    radial-gradient(
+      70% 62% at 6% 96%,
+      rgba(255, 223, 207, 0.58) 0%,
+      rgba(255, 223, 207, 0) 64%
+    ),
+    linear-gradient(158deg, #fbf8ff 0%, #fdf9fc 48%, #f7f2ff 100%);
+}
+
+/* ---------- Background decoration ---------- */
+
+.soon-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.soon-blob {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.soon-blob--lilac {
+  top: -26vmax;
+  left: -20vmax;
+  width: 58vmax;
+  height: 58vmax;
+  background: radial-gradient(
+    circle,
+    rgba(190, 158, 255, 0.58) 0%,
+    rgba(206, 182, 255, 0.28) 42%,
+    rgba(206, 182, 255, 0) 70%
+  );
+  animation: soon-drift-a 22s ease-in-out infinite alternate;
+}
+
+.soon-blob--blush {
+  top: -24vmax;
+  right: -20vmax;
+  width: 54vmax;
+  height: 54vmax;
+  background: radial-gradient(
+    circle,
+    rgba(255, 176, 211, 0.55) 0%,
+    rgba(255, 196, 222, 0.26) 42%,
+    rgba(255, 196, 222, 0) 70%
+  );
+  animation: soon-drift-b 26s ease-in-out infinite alternate;
+}
+
+.soon-blob--peach {
+  bottom: -28vmax;
+  left: -14vmax;
+  width: 50vmax;
+  height: 50vmax;
+  background: radial-gradient(
+    circle,
+    rgba(255, 205, 180, 0.46) 0%,
+    rgba(255, 218, 201, 0.22) 44%,
+    rgba(255, 218, 201, 0) 70%
+  );
+  animation: soon-drift-b 24s ease-in-out -8s infinite alternate-reverse;
+}
+
+.soon-blob--mist {
+  right: -18vmax;
+  bottom: -26vmax;
+  width: 56vmax;
+  height: 56vmax;
+  background: radial-gradient(
+    circle,
+    rgba(197, 170, 255, 0.5) 0%,
+    rgba(214, 194, 255, 0.24) 44%,
+    rgba(214, 194, 255, 0) 70%
+  );
+  animation: soon-drift-a 28s ease-in-out -10s infinite alternate-reverse;
+}
+
+.soon-spark {
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--lavender);
+  opacity: 0.5;
+  animation: soon-twinkle 6s ease-in-out infinite;
+}
+
+.soon-spark--1 {
+  top: 15%;
+  left: 14%;
+  width: 1.4rem;
+  height: 1.4rem;
+  opacity: 0.55;
+}
+
+.soon-spark--2 {
+  top: 22%;
+  right: 12%;
+  width: 0.85rem;
+  height: 0.85rem;
+  color: var(--blush);
+  animation-delay: -2.2s;
+  animation-duration: 7s;
+}
+
+.soon-spark--3 {
+  bottom: 17%;
+  left: 11%;
+  width: 0.75rem;
+  height: 0.75rem;
+  color: var(--blush);
+  opacity: 0.45;
+  animation-delay: -1.1s;
+  animation-duration: 5.4s;
+}
+
+.soon-spark--4 {
+  right: 15%;
+  bottom: 14%;
+  width: 1.65rem;
+  height: 1.65rem;
+  opacity: 0.42;
+  animation-delay: -3.4s;
+  animation-duration: 7.6s;
+}
+
+.soon-spark--5 {
+  top: 8%;
+  left: 47%;
+  width: 0.6rem;
+  height: 0.6rem;
+  opacity: 0.38;
+  animation-delay: -4.2s;
+  animation-duration: 6.8s;
+}
+
+.soon-grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+}
+
+/* ---------- Stage & halo ---------- */
+
+.soon-stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.soon-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(116vw, 59rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(128, 96, 194, 0.14);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.34) 60%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  box-shadow: 0 0 5rem rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.soon-halo::before {
+  position: absolute;
+  inset: 7%;
+  border: 1px dashed rgba(128, 96, 194, 0.17);
+  border-radius: 50%;
+  content: "";
+}
+
+/* ---------- Card ---------- */
+
+.soon-card {
+  --pad-top: clamp(1.35rem, 4.2dvh, 3.25rem);
+  --pad-bottom: clamp(1.05rem, 3dvh, 2.4rem);
+  --pad-x: clamp(1.3rem, 5vw, 4rem);
+  --gap-logo: clamp(0.95rem, 2.7dvh, 1.8rem);
+  --gap-badge: clamp(0.75rem, 2dvh, 1.3rem);
+  --gap-title: clamp(0.75rem, 1.9dvh, 1.25rem);
+  --gap-footer: clamp(1.05rem, 3dvh, 2rem);
+  --radius: clamp(1.65rem, 3.2vw, 2.75rem);
+
+  position: relative;
+  z-index: 1;
+  width: min(100%, 47.5rem);
+  padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  text-align: center;
+  background: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.72) 48%,
+    rgba(252, 247, 255, 0.78) 100%
+  );
+  box-shadow:
+    0 2.5rem 5rem -2.5rem rgba(74, 48, 130, 0.4),
+    0 1rem 2.25rem -1.5rem rgba(147, 99, 186, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(1.4rem) saturate(1.12);
+  -webkit-backdrop-filter: blur(1.4rem) saturate(1.12);
+  animation: soon-fade 0.8s ease both;
+}
+
+.soon-card::before {
+  position: absolute;
+  inset: clamp(0.4rem, 0.8vw, 0.7rem);
+  z-index: 0;
+  border: 1px solid var(--inner-line);
+  border-radius: calc(var(--radius) - clamp(0.4rem, 0.8vw, 0.7rem));
+  content: "";
+  pointer-events: none;
+}
+
+.soon-card > * {
+  position: relative;
+  z-index: 1;
+  animation: soon-rise 0.85s cubic-bezier(0.22, 0.78, 0.22, 1) both;
+}
+
+.soon-card > :nth-child(1) {
+  animation-delay: 0.08s;
+}
+
+.soon-card > :nth-child(2) {
+  animation-delay: 0.17s;
+}
+
+.soon-card > :nth-child(3) {
+  animation-delay: 0.25s;
+}
+
+.soon-card > :nth-child(4) {
+  animation-delay: 0.35s;
+}
+
+.soon-card > :nth-child(5) {
+  animation-delay: 0.45s;
+}
+
+/* Logo */
+
+.soon-brand {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+}
+
+.soon-brand::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 132%;
+  height: 240%;
+  background: radial-gradient(
+    closest-side,
+    rgba(213, 194, 255, 0.44) 0%,
+    rgba(255, 220, 236, 0.2) 52%,
+    rgba(255, 255, 255, 0) 78%
+  );
+  transform: translate(-50%, -50%);
+  content: "";
+  pointer-events: none;
+}
+
+.soon-logo {
+  width: clamp(11rem, 38vmin, 20rem);
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0.4rem 0.9rem rgba(116, 82, 194, 0.16));
+}
+
+/* Badge */
+
+.soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: var(--gap-logo);
+  padding: 0.48rem 1.05rem 0.48rem 0.85rem;
+  border: 1px solid rgba(119, 86, 190, 0.22);
+  border-radius: 999px;
+  color: #5d42a6;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(243, 234, 255, 0.9)
+  );
+  box-shadow:
+    0 0.6rem 1.25rem -0.75rem rgba(94, 62, 166, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.soon-badge-dot {
+  width: 0.44rem;
+  height: 0.44rem;
+  border-radius: 50%;
+  background: #a47bdc;
+  animation: soon-pulse 2.6s ease-in-out infinite;
+}
+
+/* Title */
+
+.soon-title {
+  margin-top: var(--gap-badge);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.05rem + 3.55vw, 4rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+
+.soon-title-line {
+  display: block;
+}
+
+.soon-title em {
+  padding-right: 0.06em;
+  color: var(--violet);
+  font-style: italic;
+  font-weight: 500;
+  background: linear-gradient(
+    102deg,
+    #6747b9 0%,
+    #885ecb 46%,
+    #bd5a8c 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Text */
+
+.soon-text {
+  max-width: 34rem;
+  margin: var(--gap-title) auto 0;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 0.88rem + 0.28vw, 1.08rem);
+  font-weight: 420;
+  line-height: 1.72;
+  text-wrap: balance;
+}
+
+.soon-text strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Footer */
+
+.soon-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: var(--gap-footer);
+  padding-top: clamp(0.7rem, 1.8dvh, 1.05rem);
+  border-top: 1px solid rgba(118, 90, 170, 0.13);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.soon-footer-dot {
+  width: 0.2rem;
+  height: 0.2rem;
+  border-radius: 50%;
+  background: #c18fb4;
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes soon-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes soon-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes soon-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(164, 123, 220, 0.42);
+  }
+  55% {
+    box-shadow: 0 0 0 0.36rem rgba(164, 123, 220, 0);
+  }
+}
+
+@keyframes soon-twinkle {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.82) rotate(0deg);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08) rotate(18deg);
+  }
+}
+
+@keyframes soon-drift-a {
+  from {
+    transform: translate3d(-2%, -2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, 3%, 0) scale(1.07);
+  }
+}
+
+@keyframes soon-drift-b {
+  from {
+    transform: translate3d(2%, -3%, 0) scale(1.04);
+  }
+  to {
+    transform: translate3d(-4%, 3%, 0) scale(0.97);
+  }
+}
+
+/* ==========================================================================
+   Responsive fit — always one screen, never scrolls
+   ========================================================================== */
+
+@media (max-width: 350px) {
+  .soon {
+    padding-inline: 0.7rem;
+  }
+
+  .soon-card {
+    --pad-x: 1.1rem;
+  }
+
+  .soon-logo {
+    width: 10rem;
+  }
+
+  .soon-title {
+    font-size: clamp(1.7rem, 9.6vw, 1.95rem);
+  }
+
+  .soon-text {
+    font-size: 0.9rem;
+    line-height: 1.62;
+  }
+
+  .soon-footer {
+    gap: 0.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.11em;
+  }
+}
+
+/* Short screens: small laptops, phones in landscape and very short windows */
+@media (max-height: 560px) {
+  .soon-card {
+    --pad-top: 1.1rem;
+    --pad-bottom: 0.9rem;
+    --pad-x: clamp(1.25rem, 5vw, 2.5rem);
+    --gap-logo: 0.65rem;
+    --gap-badge: 0.45rem;
+    --gap-title: 0.45rem;
+    --gap-footer: 0.7rem;
+    --radius: 1.75rem;
+    width: min(100%, 45rem);
+  }
+
+  .soon-card::before {
+    inset: 0.38rem;
+    border-radius: 1.4rem;
+  }
+
+  .soon-logo {
+    width: clamp(8.5rem, 26vmin, 11.5rem);
+  }
+
+  .soon-badge {
+    gap: 0.42rem;
+    padding: 0.34rem 0.8rem 0.34rem 0.65rem;
+    font-size: 0.62rem;
+  }
+
+  .soon-badge-dot {
+    width: 0.36rem;
+    height: 0.36rem;
+  }
+
+  .soon-title {
+    font-size: clamp(1.7rem, 1.15rem + 1.7vw, 2.5rem);
+  }
+
+  .soon-text {
+    max-width: 38rem;
+    font-size: clamp(0.8rem, 0.74rem + 0.2vw, 0.92rem);
+    line-height: 1.56;
+  }
+
+  .soon-footer {
+    padding-top: 0.55rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+  }
+
+  .soon-halo {
+    width: min(102vw, 47rem);
+  }
+}
+
+/* Narrow phones in landscape */
+@media (max-height: 430px) {
+  .soon-logo {
+    width: clamp(8.75rem, 28vmin, 10rem);
+  }
+
+  .soon-title {
+    font-size: clamp(1.5rem, 1.05rem + 1.5vw, 2rem);
+  }
+
+  .soon-text {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+}
+
+/* Phones: keep decoration light so the message stays centre stage */
+@media (max-width: 640px) {
+  .soon-spark--5 {
+    display: none;
+  }
+
+  .soon-grain {
+    opacity: 0.12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soon *,
+  .soon *::before,
+  .soon *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
