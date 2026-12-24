@@ -30,7 +30,8 @@ npm start
 
 ## Como personalizar
 
-- **Textos:** edite `components/site/ComingSoon.tsx` (título, parágrafo e rodapé).
+- **Textos:** edite `components/site/ComingSoon.tsx` (título, parágrafo, credenciais, informativos, chamada de WhatsApp e rodapé).
+- **WhatsApp:** o número e a mensagem pré-preenchida ficam na constante `WHATSAPP_URL`, no topo de `components/site/ComingSoon.tsx`.
 - **Cores e tipografia:** edite as variáveis no início de `.soon`, em `app/globals.css`.
 - **Logo:** substitua `public/logo.png` mantendo o mesmo caminho. O tamanho é ajustado automaticamente pelo CSS.
 - **Metadados (título, descrição e compartilhamento):** edite `app/layout.tsx`.

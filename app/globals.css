@@ -70,8 +70,7 @@ svg {
   place-items: center;
   width: 100%;
   height: 100%;
-  padding: clamp(1rem, 4.2vmin, 2.75rem)
-    clamp(0.75rem, 4vw, 2.75rem);
+  padding: clamp(1rem, 4.2vmin, 2.75rem) clamp(0.75rem, 4vw, 2.75rem);
   overflow: hidden;
   isolation: isolate;
   color: var(--ink);
@@ -282,18 +281,21 @@ svg {
 /* ---------- Card ---------- */
 
 .soon-card {
-  --pad-top: clamp(1.35rem, 4.2dvh, 3.25rem);
-  --pad-bottom: clamp(1.05rem, 3dvh, 2.4rem);
+  --pad-top: clamp(1.25rem, 3.5dvh, 2.75rem);
+  --pad-bottom: clamp(1rem, 2.7dvh, 2.1rem);
   --pad-x: clamp(1.3rem, 5vw, 4rem);
-  --gap-logo: clamp(0.95rem, 2.7dvh, 1.8rem);
-  --gap-badge: clamp(0.75rem, 2dvh, 1.3rem);
-  --gap-title: clamp(0.75rem, 1.9dvh, 1.25rem);
-  --gap-footer: clamp(1.05rem, 3dvh, 2rem);
+  --gap-cred: clamp(0.5rem, 1.4dvh, 0.9rem);
+  --gap-badge: clamp(0.65rem, 1.8dvh, 1.15rem);
+  --gap-title: clamp(0.7rem, 1.8dvh, 1.15rem);
+  --gap-text: clamp(0.7rem, 1.7dvh, 1.05rem);
+  --gap-body: clamp(0.95rem, 2.4dvh, 1.55rem);
+  --gap-cta: clamp(0.7rem, 1.8dvh, 1.05rem);
+  --gap-footer: clamp(0.65rem, 1.7dvh, 1rem);
   --radius: clamp(1.65rem, 3.2vw, 2.75rem);
 
   position: relative;
   z-index: 1;
-  width: min(100%, 47.5rem);
+  width: min(100%, 48rem);
   padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
   border: 1px solid var(--card-line);
   border-radius: var(--radius);
@@ -323,30 +325,49 @@ svg {
   pointer-events: none;
 }
 
-.soon-card > * {
+.soon-head,
+.soon-body {
+  position: relative;
+  z-index: 1;
+}
+
+.soon-head > *,
+.soon-body > * {
   position: relative;
   z-index: 1;
   animation: soon-rise 0.85s cubic-bezier(0.22, 0.78, 0.22, 1) both;
 }
 
-.soon-card > :nth-child(1) {
+.soon-head > :nth-child(1) {
   animation-delay: 0.08s;
 }
 
-.soon-card > :nth-child(2) {
-  animation-delay: 0.17s;
+.soon-head > :nth-child(2) {
+  animation-delay: 0.16s;
 }
 
-.soon-card > :nth-child(3) {
-  animation-delay: 0.25s;
+.soon-head > :nth-child(3) {
+  animation-delay: 0.23s;
 }
 
-.soon-card > :nth-child(4) {
-  animation-delay: 0.35s;
+.soon-head > :nth-child(4) {
+  animation-delay: 0.31s;
 }
 
-.soon-card > :nth-child(5) {
-  animation-delay: 0.45s;
+.soon-head > :nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+.soon-body > :nth-child(1) {
+  animation-delay: 0.48s;
+}
+
+.soon-body > :nth-child(2) {
+  animation-delay: 0.56s;
+}
+
+.soon-body > :nth-child(3) {
+  animation-delay: 0.64s;
 }
 
 /* Logo */
@@ -383,13 +404,47 @@ svg {
   filter: drop-shadow(0 0.4rem 0.9rem rgba(116, 82, 194, 0.16));
 }
 
+/* Credentials */
+
+.soon-credentials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem 0.55rem;
+  margin-top: var(--gap-cred);
+  color: #6c5a92;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.soon-credentials span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.soon-credentials span + span::before {
+  display: inline-block;
+  width: 0.24rem;
+  height: 0.24rem;
+  border-radius: 50%;
+  background: #c39bd0;
+  content: "";
+}
+
 /* Badge */
 
 .soon-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  margin-top: var(--gap-logo);
+  margin-top: var(--gap-badge);
   padding: 0.48rem 1.05rem 0.48rem 0.85rem;
   border: 1px solid rgba(119, 86, 190, 0.22);
   border-radius: 999px;
@@ -421,7 +476,7 @@ svg {
 /* Title */
 
 .soon-title {
-  margin-top: var(--gap-badge);
+  margin-top: var(--gap-title);
   color: var(--ink);
   font-family: var(--font-display);
   font-size: clamp(2rem, 1.05rem + 3.55vw, 4rem);
@@ -440,22 +495,17 @@ svg {
   color: var(--violet);
   font-style: italic;
   font-weight: 500;
-  background: linear-gradient(
-    102deg,
-    #6747b9 0%,
-    #885ecb 46%,
-    #bd5a8c 100%
-  );
+  background: linear-gradient(102deg, #6747b9 0%, #885ecb 46%, #bd5a8c 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Text */
+/* Intro text */
 
 .soon-text {
-  max-width: 34rem;
-  margin: var(--gap-title) auto 0;
+  max-width: 31rem;
+  margin: var(--gap-text) auto 0;
   color: var(--ink-soft);
   font-family: var(--font-sans);
   font-size: clamp(0.95rem, 0.88rem + 0.28vw, 1.08rem);
@@ -464,9 +514,123 @@ svg {
   text-wrap: balance;
 }
 
-.soon-text strong {
-  color: var(--ink);
-  font-weight: 600;
+/* Info + WhatsApp */
+
+.soon-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-cta);
+  margin-top: var(--gap-body);
+  padding-top: var(--gap-body);
+  border-top: 1px solid rgba(118, 90, 170, 0.13);
+}
+
+.soon-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.4rem, 1dvh, 0.6rem);
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.soon-info li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: 100%;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: clamp(0.86rem, 0.82rem + 0.18vw, 0.95rem);
+  font-weight: 480;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.soon-info-text {
+  min-width: 0;
+}
+
+.soon-info-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid rgba(124, 91, 196, 0.16);
+  border-radius: 50%;
+  color: #6f50bd;
+  background: linear-gradient(145deg, #f3edff 0%, #fdf2f8 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0.35rem 0.7rem -0.45rem rgba(100, 70, 170, 0.35);
+}
+
+.soon-info-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.soon-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  max-width: 100%;
+  padding: 0.82rem 1.45rem;
+  border-radius: 1.35rem;
+  color: #fff;
+  background: linear-gradient(135deg, #7758c8 0%, #5736a8 100%);
+  box-shadow:
+    0 1.1rem 2rem -1rem rgba(77, 45, 145, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  font-family: var(--font-sans);
+  font-size: clamp(0.82rem, 0.8rem + 0.15vw, 0.9rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.soon-whatsapp:hover {
+  filter: saturate(1.08);
+  transform: translateY(-2px);
+  box-shadow:
+    0 1.35rem 2.2rem -1rem rgba(77, 45, 145, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.soon-whatsapp:active {
+  transform: translateY(0);
+}
+
+.soon-whatsapp:focus-visible {
+  outline: 2px solid #5736a8;
+  outline-offset: 3px;
+}
+
+.soon-whatsapp svg {
+  flex: 0 0 auto;
+  width: 1.22rem;
+  height: 1.22rem;
+}
+
+.soon-whatsapp span {
+  min-width: 0;
+}
+
+.soon-whatsapp strong {
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 /* Footer */
@@ -476,15 +640,15 @@ svg {
   align-items: center;
   justify-content: center;
   gap: 0.7rem;
-  margin-top: var(--gap-footer);
-  padding-top: clamp(0.7rem, 1.8dvh, 1.05rem);
+  width: 100%;
+  padding-top: var(--gap-footer);
   border-top: 1px solid rgba(118, 90, 170, 0.13);
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 600;
   line-height: 1.3;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -562,6 +726,74 @@ svg {
    Responsive fit — always one screen, never scrolls
    ========================================================================== */
 
+/* Phones */
+@media (max-width: 640px) {
+  .soon-spark--5 {
+    display: none;
+  }
+
+  .soon-grain {
+    opacity: 0.12;
+  }
+
+  .soon-credentials {
+    gap: 0.15rem 0.45rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.09em;
+  }
+
+  .soon-credentials span {
+    gap: 0.45rem;
+  }
+
+  .soon-credentials span + span::before {
+    width: 0.2rem;
+    height: 0.2rem;
+  }
+
+  .soon-text {
+    line-height: 1.62;
+  }
+
+  .soon-info {
+    gap: 0.38rem;
+  }
+
+  .soon-info li {
+    gap: 0.5rem;
+    font-size: 0.86rem;
+  }
+
+  .soon-info-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .soon-info-icon svg {
+    width: 0.98rem;
+    height: 0.98rem;
+  }
+
+  .soon-whatsapp {
+    gap: 0.55rem;
+    padding: 0.72rem 1.1rem;
+    border-radius: 1.2rem;
+    font-size: 0.82rem;
+  }
+
+  .soon-whatsapp svg {
+    width: 1.12rem;
+    height: 1.12rem;
+  }
+
+  .soon-footer {
+    gap: 0.5rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.11em;
+  }
+}
+
+/* Very narrow phones */
 @media (max-width: 350px) {
   .soon {
     padding-inline: 0.7rem;
@@ -571,38 +803,238 @@ svg {
     --pad-x: 1.1rem;
   }
 
-  .soon-logo {
-    width: 10rem;
-  }
-
-  .soon-title {
-    font-size: clamp(1.7rem, 9.6vw, 1.95rem);
-  }
-
-  .soon-text {
-    font-size: 0.9rem;
-    line-height: 1.62;
+  .soon-info li {
+    font-size: 0.84rem;
   }
 
   .soon-footer {
-    gap: 0.5rem;
+    gap: 0.45rem;
     font-size: 0.6rem;
-    letter-spacing: 0.11em;
+    letter-spacing: 0.1em;
   }
 }
 
-/* Short screens: small laptops, phones in landscape and very short windows */
-@media (max-height: 560px) {
+/* Short screens: small laptops and phones with reduced height */
+@media (max-height: 800px) {
   .soon-card {
-    --pad-top: 1.1rem;
-    --pad-bottom: 0.9rem;
-    --pad-x: clamp(1.25rem, 5vw, 2.5rem);
-    --gap-logo: 0.65rem;
-    --gap-badge: 0.45rem;
-    --gap-title: 0.45rem;
-    --gap-footer: 0.7rem;
-    --radius: 1.75rem;
+    --pad-top: clamp(1rem, 2.9dvh, 1.8rem);
+    --pad-bottom: clamp(0.85rem, 2.3dvh, 1.35rem);
+    --pad-x: clamp(1.15rem, 4vw, 3rem);
+    --gap-cred: clamp(0.4rem, 1.1dvh, 0.65rem);
+    --gap-badge: clamp(0.45rem, 1.3dvh, 0.85rem);
+    --gap-title: clamp(0.5rem, 1.3dvh, 0.85rem);
+    --gap-text: clamp(0.5rem, 1.3dvh, 0.8rem);
+    --gap-body: clamp(0.7rem, 1.8dvh, 1.05rem);
+    --gap-cta: clamp(0.5rem, 1.35dvh, 0.8rem);
+    --gap-footer: clamp(0.45rem, 1.2dvh, 0.7rem);
+    width: min(100%, 47rem);
+  }
+
+  .soon-logo {
+    width: clamp(10rem, 28vmin, 15rem);
+  }
+
+  .soon-credentials {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  .soon-badge {
+    padding: 0.38rem 0.9rem 0.38rem 0.72rem;
+    font-size: 0.66rem;
+  }
+
+  .soon-badge-dot {
+    width: 0.38rem;
+    height: 0.38rem;
+  }
+
+  .soon-title {
+    font-size: clamp(1.85rem, 1.05rem + 2.9vw, 3.3rem);
+  }
+
+  .soon-text {
+    max-width: 30rem;
+    font-size: clamp(0.9rem, 0.86rem + 0.18vw, 1rem);
+    line-height: 1.6;
+  }
+
+  .soon-info {
+    gap: clamp(0.3rem, 0.85dvh, 0.48rem);
+  }
+
+  .soon-info li {
+    gap: 0.5rem;
+    font-size: clamp(0.83rem, 0.8rem + 0.14vw, 0.92rem);
+    line-height: 1.36;
+  }
+
+  .soon-info-icon {
+    width: 1.65rem;
+    height: 1.65rem;
+  }
+
+  .soon-info-icon svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .soon-whatsapp {
+    gap: 0.55rem;
+    padding: 0.66rem 1.15rem;
+    border-radius: 1.2rem;
+    font-size: clamp(0.78rem, 0.75rem + 0.14vw, 0.88rem);
+  }
+
+  .soon-whatsapp svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .soon-footer {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+
+  .soon-halo {
+    width: min(110vw, 54rem);
+  }
+}
+
+/* Very short screens: compact single-column layout */
+@media (max-height: 560px) {
+  .soon {
+    padding: clamp(0.65rem, 2.6vmin, 1.1rem) clamp(0.7rem, 3vw, 1.5rem);
+  }
+
+  .soon-card {
+    --pad-top: 0.9rem;
+    --pad-bottom: 0.8rem;
+    --pad-x: clamp(1rem, 4vw, 1.8rem);
+    --gap-cred: 0.35rem;
+    --gap-badge: 0.35rem;
+    --gap-title: 0.38rem;
+    --gap-text: 0.38rem;
+    --gap-body: 0.55rem;
+    --gap-cta: 0.4rem;
+    --gap-footer: 0.4rem;
+    --radius: 1.65rem;
     width: min(100%, 45rem);
+  }
+
+  .soon-card::before {
+    inset: 0.34rem;
+    border-radius: 1.35rem;
+  }
+
+  .soon-logo {
+    width: clamp(8rem, 26vmin, 10.5rem);
+  }
+
+  .soon-credentials {
+    gap: 0.1rem 0.4rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+  }
+
+  .soon-credentials span {
+    gap: 0.4rem;
+  }
+
+  .soon-credentials span + span::before {
+    width: 0.2rem;
+    height: 0.2rem;
+  }
+
+  .soon-badge {
+    gap: 0.38rem;
+    padding: 0.3rem 0.72rem 0.3rem 0.58rem;
+    font-size: 0.6rem;
+  }
+
+  .soon-badge-dot {
+    width: 0.32rem;
+    height: 0.32rem;
+  }
+
+  .soon-title {
+    font-size: clamp(1.55rem, 1.05rem + 1.8vw, 2.1rem);
+  }
+
+  .soon-text {
+    max-width: 32rem;
+    font-size: clamp(0.78rem, 0.74rem + 0.15vw, 0.86rem);
+    line-height: 1.5;
+  }
+
+  .soon-body {
+    gap: var(--gap-cta);
+  }
+
+  .soon-info {
+    gap: 0.28rem;
+  }
+
+  .soon-info li {
+    gap: 0.42rem;
+    font-size: clamp(0.76rem, 0.72rem + 0.14vw, 0.84rem);
+    line-height: 1.32;
+  }
+
+  .soon-info-icon {
+    width: 1.45rem;
+    height: 1.45rem;
+  }
+
+  .soon-info-icon svg {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  .soon-whatsapp {
+    gap: 0.45rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 1rem;
+    font-size: clamp(0.76rem, 0.72rem + 0.12vw, 0.82rem);
+    line-height: 1.32;
+  }
+
+  .soon-whatsapp svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .soon-footer {
+    gap: 0.45rem;
+    padding-top: var(--gap-footer);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  .soon-footer-dot {
+    width: 0.16rem;
+    height: 0.16rem;
+  }
+
+  .soon-halo {
+    width: min(104vw, 46rem);
+  }
+}
+
+/* Short landscape screens: two balanced columns */
+@media (max-height: 560px) and (min-width: 430px) and (orientation: landscape) {
+  .soon {
+    padding: clamp(0.65rem, 2.8vmin, 1rem) clamp(1rem, 3.5vw, 2rem);
+  }
+
+  .soon-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+    align-items: center;
+    column-gap: clamp(1.1rem, 3vw, 2.25rem);
+    width: min(100%, 54rem);
+    padding: 1rem clamp(1.1rem, 2.6vw, 2rem) 0.95rem;
+    text-align: center;
   }
 
   .soon-card::before {
@@ -610,66 +1042,167 @@ svg {
     border-radius: 1.4rem;
   }
 
+  .soon-head {
+    min-width: 0;
+  }
+
+  .soon-body {
+    min-width: 0;
+    margin-top: 0;
+    padding-top: 0;
+    padding-left: clamp(1rem, 2.6vw, 1.9rem);
+    border-top: 0;
+    border-left: 1px solid rgba(118, 90, 170, 0.13);
+  }
+
   .soon-logo {
-    width: clamp(8.5rem, 26vmin, 11.5rem);
+    width: clamp(7.5rem, 26vmin, 10rem);
+  }
+
+  .soon-credentials {
+    margin-top: 0.5rem;
+    gap: 0.1rem 0.4rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+  }
+
+  .soon-credentials span {
+    gap: 0.4rem;
+  }
+
+  .soon-credentials span + span::before {
+    width: 0.2rem;
+    height: 0.2rem;
   }
 
   .soon-badge {
-    gap: 0.42rem;
-    padding: 0.34rem 0.8rem 0.34rem 0.65rem;
-    font-size: 0.62rem;
+    margin-top: 0.5rem;
+    gap: 0.38rem;
+    padding: 0.3rem 0.72rem 0.3rem 0.58rem;
+    font-size: 0.6rem;
   }
 
   .soon-badge-dot {
-    width: 0.36rem;
-    height: 0.36rem;
+    width: 0.32rem;
+    height: 0.32rem;
   }
 
   .soon-title {
-    font-size: clamp(1.7rem, 1.15rem + 1.7vw, 2.5rem);
+    margin-top: 0.45rem;
+    font-size: clamp(1.55rem, 1.1rem + 1.2vw, 2.05rem);
   }
 
   .soon-text {
-    max-width: 38rem;
-    font-size: clamp(0.8rem, 0.74rem + 0.2vw, 0.92rem);
-    line-height: 1.56;
+    max-width: 26rem;
+    margin-top: 0.45rem;
+    font-size: clamp(0.78rem, 0.74rem + 0.12vw, 0.86rem);
+    line-height: 1.5;
+  }
+
+  .soon-info {
+    gap: 0.3rem;
+  }
+
+  .soon-info li {
+    gap: 0.42rem;
+    font-size: clamp(0.76rem, 0.72rem + 0.12vw, 0.84rem);
+    line-height: 1.32;
+  }
+
+  .soon-info-icon {
+    width: 1.45rem;
+    height: 1.45rem;
+  }
+
+  .soon-info-icon svg {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  .soon-whatsapp {
+    gap: 0.45rem;
+    padding: 0.52rem 0.85rem;
+    border-radius: 1rem;
+    font-size: clamp(0.76rem, 0.74rem + 0.1vw, 0.82rem);
+    line-height: 1.32;
+  }
+
+  .soon-whatsapp svg {
+    width: 1rem;
+    height: 1rem;
   }
 
   .soon-footer {
+    gap: 0.45rem;
     padding-top: 0.55rem;
     font-size: 0.58rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
+  }
+
+  .soon-footer-dot {
+    width: 0.16rem;
+    height: 0.16rem;
   }
 
   .soon-halo {
-    width: min(102vw, 47rem);
+    width: min(100vw, 48rem);
   }
 }
 
-/* Narrow phones in landscape */
+/* Narrow phones in landscape and very short windows */
 @media (max-height: 430px) {
+  .soon-card {
+    --pad-top: 0.75rem;
+    --pad-bottom: 0.65rem;
+  }
+
   .soon-logo {
-    width: clamp(8.75rem, 28vmin, 10rem);
+    width: clamp(7.25rem, 24vmin, 9rem);
   }
 
   .soon-title {
-    font-size: clamp(1.5rem, 1.05rem + 1.5vw, 2rem);
+    font-size: clamp(1.45rem, 1.05rem + 1.2vw, 1.9rem);
   }
 
   .soon-text {
-    font-size: 0.8rem;
-    line-height: 1.5;
+    font-size: 0.78rem;
+    line-height: 1.45;
   }
 }
 
-/* Phones: keep decoration light so the message stays centre stage */
-@media (max-width: 640px) {
-  .soon-spark--5 {
-    display: none;
+@media (max-height: 430px) and (min-width: 430px) and (orientation: landscape) {
+  .soon-card {
+    padding: 0.7rem clamp(0.95rem, 2.2vw, 1.5rem) 0.65rem;
+    column-gap: clamp(0.9rem, 2.2vw, 1.6rem);
   }
 
-  .soon-grain {
-    opacity: 0.12;
+  .soon-body {
+    gap: 0.5rem;
+    padding-left: clamp(0.85rem, 2vw, 1.4rem);
+  }
+
+  .soon-credentials {
+    margin-top: 0.35rem;
+  }
+
+  .soon-badge {
+    margin-top: 0.4rem;
+  }
+
+  .soon-title {
+    margin-top: 0.35rem;
+  }
+
+  .soon-text {
+    margin-top: 0.35rem;
+  }
+
+  .soon-whatsapp {
+    padding: 0.42rem 0.7rem;
+  }
+
+  .soon-footer {
+    padding-top: 0.4rem;
   }
 }
 
