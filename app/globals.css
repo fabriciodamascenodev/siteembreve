@@ -70,33 +70,22 @@ svg {
   place-items: center;
   width: 100%;
   height: 100%;
-  padding: clamp(1rem, 4.2vmin, 2.75rem) clamp(0.75rem, 4vw, 2.75rem);
+  padding: clamp(1rem, 4.2vmin, 2.75rem) clamp(0.5rem, 1.2vw, 1.25rem);
   overflow: hidden;
   isolation: isolate;
   color: var(--ink);
   font-family: var(--font-sans);
-  background:
-    radial-gradient(
-      85% 70% at 10% 8%,
-      rgba(222, 204, 255, 0.6) 0%,
-      rgba(222, 204, 255, 0) 64%
-    ),
-    radial-gradient(
-      70% 65% at 94% 6%,
-      rgba(255, 206, 226, 0.64) 0%,
-      rgba(255, 206, 226, 0) 64%
-    ),
-    radial-gradient(
-      75% 68% at 90% 98%,
-      rgba(221, 202, 255, 0.56) 0%,
-      rgba(221, 202, 255, 0) 66%
-    ),
-    radial-gradient(
-      70% 62% at 6% 96%,
-      rgba(255, 223, 207, 0.58) 0%,
-      rgba(255, 223, 207, 0) 64%
-    ),
-    linear-gradient(158deg, #fbf8ff 0%, #fdf9fc 48%, #f7f2ff 100%);
+  background-color: #fbf8ff;
+  background-image: url("/bg-hero.webp");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+/* Imagem de fundo: os blobs e a textura por cima a escondem */
+.soon-bg .soon-blob,
+.soon-bg .soon-grain {
+  display: none;
 }
 
 /* ---------- Background decoration ---------- */
@@ -251,7 +240,8 @@ svg {
   position: relative;
   z-index: 1;
   display: grid;
-  place-items: center;
+  place-items: center start;
+  padding-left: 0;
   width: 100%;
   height: 100%;
   min-height: 0;
@@ -260,7 +250,7 @@ svg {
 .soon-halo {
   position: absolute;
   top: 50%;
-  left: 50%;
+  left: 17%;
   width: min(116vw, 59rem);
   aspect-ratio: 1;
   border: 1px solid rgba(128, 96, 194, 0.14);
@@ -737,6 +727,14 @@ svg {
 
 /* Phones */
 @media (max-width: 640px) {
+  .soon-stage {
+    padding-left: 0;
+  }
+
+  .soon-halo {
+    left: 50%;
+  }
+
   .soon-float {
     --float-x: 0.15rem;
     --float-y: 0.45rem;
