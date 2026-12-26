@@ -1305,3 +1305,68 @@ svg {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   Mobile (retrato) — foto inteira no topo, com o rosto visível;
+   cartão com todas as informações logo abaixo dela.
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .soon {
+    --hero-h: 56vh;
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    padding: 0 0 2.75rem;
+    background-color: #fbf8ff;
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(251, 248, 255, 0) 70%,
+        #fbf8ff 100%
+      ),
+      url("/bg-hero.webp");
+    background-size: 100% var(--hero-h), auto var(--hero-h);
+    background-position: 0 0, 100% 0;
+    background-repeat: no-repeat;
+  }
+
+  .soon-stage {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: calc(var(--hero-h) * 0.6) 0.75rem 0;
+    place-items: initial;
+  }
+
+  .soon-halo {
+    display: none;
+  }
+
+  .soon-card {
+    width: 100%;
+    max-width: 32rem;
+    margin: 0 auto;
+  }
+}
+
+@supports (height: 1svh) {
+  @media (max-width: 640px) {
+    .soon {
+      --hero-h: 56svh;
+      min-height: 100svh;
+    }
+  }
+}
